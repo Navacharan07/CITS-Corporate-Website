@@ -371,11 +371,17 @@ function App() {
             <a href="#press-releases" onClick={closeMenu}>Press Releases</a>
             <a href="#careers" onClick={closeMenu}>Careers</a>
             <a href="#contact" onClick={closeMenu}>Contact</a>
-
-<a href="/admin/login" onClick={closeMenu}>
+            <a
+  href="/admin/login"
+  className="nav-button admin-login-button"
+  onClick={closeMenu}
+>
   Admin Login
 </a>
 
+          
+          
+          
 <a href="#contact" className="nav-button" onClick={closeMenu}>
   Get In Touch <ArrowRight size={16} />
 </a>

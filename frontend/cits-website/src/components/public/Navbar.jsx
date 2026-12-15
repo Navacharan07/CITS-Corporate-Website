@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight, LockKeyhole } from "lucide-react";
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -12,6 +12,7 @@ export default function Navbar() {
         <header className="navbar">
             <div className="nav-container">
 
+                {/* BRAND */}
                 <Link to="/" className="brand" onClick={closeMenu}>
                     <div className="brand-logo">C</div>
                     <div>
@@ -20,6 +21,7 @@ export default function Navbar() {
                     </div>
                 </Link>
 
+                {/* MOBILE MENU */}
                 <button
                     className="menu-toggle"
                     onClick={() => setMenuOpen(!menuOpen)}
@@ -28,7 +30,9 @@ export default function Navbar() {
                     {menuOpen ? <X /> : <Menu />}
                 </button>
 
+                {/* NAVIGATION LINKS */}
                 <nav className={menuOpen ? "nav-links active" : "nav-links"}>
+
                     <Link to="/" onClick={closeMenu}>Home</Link>
                     <Link to="/about" onClick={closeMenu}>About Us</Link>
                     <Link to="/services" onClick={closeMenu}>Services</Link>
@@ -37,9 +41,22 @@ export default function Navbar() {
                     <Link to="/press-releases" onClick={closeMenu}>Press Releases</Link>
                     <Link to="/careers" onClick={closeMenu}>Careers</Link>
                     <Link to="/apply" onClick={closeMenu}>Apply Now</Link>
-                    <Link to="/clients-partners" onClick={closeMenu}>Clients & Partners</Link>
+                    <Link to="/clients-partners" onClick={closeMenu}>
+                        Clients & Partners
+                    </Link>
                     <Link to="/contact" onClick={closeMenu}>Contact</Link>
 
+                    {/* ADMIN LOGIN BUTTON */}
+                    <Link
+                        to="/admin/login"
+                        className="nav-button admin-login-button"
+                        onClick={closeMenu}
+                    >
+                        <LockKeyhole size={16} />
+                        Admin Login
+                    </Link>
+
+                    {/* GET IN TOUCH BUTTON */}
                     <Link
                         to="/contact"
                         className="nav-button"
@@ -47,6 +64,7 @@ export default function Navbar() {
                     >
                         Get In Touch <ArrowRight size={16} />
                     </Link>
+
                 </nav>
 
             </div>
